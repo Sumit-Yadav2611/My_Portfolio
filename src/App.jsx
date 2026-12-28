@@ -1,27 +1,28 @@
 import { Navbar } from "@/layout/Navbar";
 import { Hero } from "@/sections/Hero";
-import { About } from "@/sections/About";
 import { Projects } from "@/sections/Projects";
-import { Experience } from "@/sections/Experience";
-import { Testimonials } from "@/sections/Testimonials";
+import { Skills } from "@/sections/Skills";
+import { About } from "@/sections/About";
+import { Certificates } from "@/sections/Certificates";
 import { Contact } from "@/sections/Contact";
-import { Footer } from "./layout/Footer";
+import { Footer } from "@/layout/Footer";
+import { useMotion } from "@/useMotion";
 
-function App() {
+export default function App() {
+  const { motion, toggleMotion } = useMotion();
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <>
+      <a className="skip" href="#main">Skip to content</a>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
+      <main id="main">
+        <Hero motion={motion} toggleMotion={toggleMotion} />
         <Projects />
-        <Experience />
-        <Testimonials />
+        <About />
+        <Skills />
+        <Certificates />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;

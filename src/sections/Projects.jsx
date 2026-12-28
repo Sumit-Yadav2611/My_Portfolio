@@ -1,145 +1,184 @@
-import { ArrowUpRight, Github } from "lucide-react";
-import { AnimatedBorderButton } from "../Components/AnimatedBorderButton";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Github, X } from "lucide-react";
+import { github } from "@/profile";
+import { ChatArt, DeliveryArt, JobsArt, MovieArt, WeatherArt } from "@/Components/ProjectArt";
+
+import "./projects.css";
+
 const projects = [
   {
-    title: "Mess Food Rating Dashboard",
-    description:
-      "Traditional mess feedback often remains unorganized or overlooked. Our goal was to build a data-driven and automated system capable of interpreting feedback.",
-    image: "/projects/project1.png",
-    tags: ["Java (Swing GUI)", "OOPs", "Java Collections Framework"],
-    link: "#",
-    github: "https://github.com/Sumit-Yadav2611/Mess-Food-Rating-Dashboard-",
+    name: "JobBuddy AI",
+    repo: "JobBuddy-AI",
+    Art: JobsArt,
+    description: "Compare a resume against job listings to see which skills match and which are missing. Save roles and track applications from submission to offer.",
+    steps: [
+      ["Read a resume", "Gemini extracts skills, education, work experience, and projects. The candidate can review the resulting profile before searching."],
+      ["Score the match", "I grouped aliases like JS and JavaScript so a spelling difference doesn’t count against a candidate. A weighted score shows which skills match a role."],
+      ["Track applications", "Clerk identifies the signed-in candidate. Drizzle stores their saved jobs and application stages in PostgreSQL."],
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Clerk"],
+    url: "https://job-buddy-ai-blue.vercel.app/",
+    link: "Live demo",
   },
   {
-    title: "E-Commerce Platform",
-    description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "https://github.com/Sumit-Yadav2611/E-Commerce-Website-",
+    name: "CineMatch AI",
+    repo: "AI-Movie-Recommender-Streamlit",
+    Art: MovieArt,
+    description: "Find five movies similar to a favorite using cast, genre, and keyword data from TMDB. Ask Gemini for suggestions based on a mood or genre.",
+    steps: [
+      ["Describe each film", "I joined the TMDB 5000 movies and credits datasets, then combined genres, keywords, and cast into a set of tags for each movie."],
+      ["Find five neighbors", "The recommender compares films by their tags and returns the five closest matches to the movie the viewer picks."],
+      ["Search by mood", "Viewers can also type a request like “a light comedy for tonight.” Gemini interprets the mood and genre to suggest films."],
+    ],
+    stack: ["Python", "Streamlit", "scikit-learn", "Gemini"],
   },
   {
-    title: "A Mordern Portfolio Website",
-    description:
-      "Develop modern web applications with a strong focus on functionality, design, and user experience.",
-    image: "/projects/project3.png",
-    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-    link: "#",
-    github: "#",
+    name: "SumoChat AI",
+    repo: "SumoChat-AI",
+    Art: ChatArt,
+    description: "Ask questions about a PDF, analyze an image, or generate artwork in a single chat. Try it as a guest or sign in to save conversations.",
+    steps: [
+      ["Ask about a file", "The Node.js server extracts text from an uploaded PDF and passes it to Gemini with the question. The same chat also accepts images."],
+      ["Keep conversations separate", "Guests can try a chat right away. For signed-in users, the server checks a JWT and loads that user’s history from MongoDB."],
+      ["Generate an image", "I connected FLUX through Cloudflare Workers AI. Users can preview the result in the conversation and download it directly."],
+    ],
+    stack: ["React", "Node.js", "MongoDB", "Gemini"],
   },
   {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+    name: "Tomato Live",
+    repo: "Tomato-Live-Order-dispatch-and-live-Tracking-",
+    Art: DeliveryArt,
+    description: "A delivery backend that matches orders to nearby riders. Database transactions prevent double assignments, and customers get live location and ETA updates.",
+    steps: [
+      ["Find a nearby rider", "When an order is ready, a background worker ranks nearby riders who still have room for another delivery."],
+      ["Accept exactly once", "One SQLite transaction checks the order and the rider’s capacity. My test simulates five simultaneous acceptances and verifies a single winner."],
+      ["Follow the delivery", "As location updates arrive, the service recalculates the ETA and streams updates to clients over WebSockets or server-sent events."],
+    ],
+    stack: ["Python", "FastAPI", "SQLite", "WebSockets"],
+    url: "https://tomato-live-api-production-09c031f5.up.railway.app/docs",
+    link: "API docs",
+  },
+  {
+    name: "Weather Hub",
+    repo: "Weather-Hub",
+    Art: WeatherArt,
+    description: "Look up a city by voice or text to compare hourly forecasts, check air quality, and explore weather conditions on an interactive map.",
+    steps: [
+      ["Choose a location", "Visitors can say a city name, type it, or allow the browser to use their current location. They can save favorite cities for later."],
+      ["Compare conditions", "I used OpenWeather data to show current air quality alongside hourly forecasts and a five-day outlook."],
+      ["Explore the map", "Leaflet layers show how conditions vary across the surrounding area. Visitors can switch between layers and move around the map."],
+    ],
+    stack: ["React", "Tailwind CSS", "Leaflet", "OpenWeather"],
+    url: "https://weather-hub-phi.vercel.app/",
+    link: "Live demo",
   },
 ];
 
-export const Projects = () => {
+function ProjectLinks({ project }) {
+  const { name, repo, url, link } = project;
+  const source = `${github}/${repo}`;
   return (
-    <section id="projects" className="py-32 relative overflow-hidden">
-      {/* Bg glows */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mx-auto max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Featured Work
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Projects that
-            <span className="font-serif italic font-normal text-white">
-              {" "}
-              make an impact.
-            </span>
-          </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            A selection of my recent work, from complex web applications to
-            innovative tools that solve real-world problems.
-          </p>
-        </div>
+    <div className="project-links">
+      <a aria-label={`Code for ${name} on GitHub`} href={source} target="_blank" rel="noopener noreferrer">
+        <Github size={17} /> Code
+      </a>
+      {url && (
+        <a aria-label={`${link} for ${name}`} href={url} target="_blank" rel="noopener noreferrer">
+          {link} <ArrowUpRight size={17} />
+        </a>
+      )}
+    </div>
+  );
+}
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
-              style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-            >
-              {/* Image */}
-              <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                />
-                {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.link}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
+function ProjectCard({ index, onOpen }) {
+  const project = projects[index];
+  const { name, Art, description, stack } = project;
+  return (
+    <article className="project" data-reveal={(index % 3) * 80}>
+      <div className="art"><Art /></div>
+      <div className="project-heading">
+        <h3>{name}</h3>
+        <ProjectLinks project={project} />
+      </div>
+      <p>{description}</p>
+      <ul>{stack.map((item) => <li key={item}>{item}</li>)}</ul>
+      <button className="text-link learn-more" aria-label={`How it works, ${name}`}
+        aria-haspopup="dialog" onClick={() => onOpen(index)}>
+        How it works <ArrowRight size={17} />
+      </button>
+    </article>
+  );
+}
 
-              {/* Content */}
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 
-                  text-muted-foreground group-hover:text-primary
-                   group-hover:translate-x-1 
-                   group-hover:-translate-y-1 transition-all"
-                  />
-                </div>
-                <p className="text-muted-foreground text-sm">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+function ProjectDetails({ initial, onClose }) {
+  const [index, setIndex] = useState(initial);
+  const dialog = useRef(null);
+  const body = useRef(null);
+  const project = projects[index];
+  const { Art, name, steps } = project;
+  useEffect(() => {
+    dialog.current.showModal();
+  }, []);
 
-        {/* View All CTA */}
-        <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
-            View All Projects
-            <ArrowUpRight className="w-5 h-5" />
-          </AnimatedBorderButton>
+  function navigate(direction) {
+    setIndex((index + direction + projects.length) % projects.length);
+    body.current.scrollTop = 0;
+  }
+
+  return (
+    <dialog className="case" ref={dialog} onClose={onClose} aria-labelledby="case-heading"
+      onClick={(e) => { if (e.target === e.currentTarget) dialog.current.close(); }}>
+      <div className="case-bar">
+        <h2 id="case-heading" aria-live="polite">{name}</h2>
+        <button className="icon-button" aria-label="Close project details" onClick={() => dialog.current.close()}><X /></button>
+      </div>
+      <div ref={body} className="case-body" tabIndex="0" role="region" aria-label="How it works">
+        <div key={name} className="case-layout">
+          <div>
+            <div className="art"><Art /></div>
+            <ProjectLinks project={project} />
+          </div>
+          <ol>
+            {steps.map(([title, text]) => (
+              <li key={title}><h3>{title}</h3><p>{text}</p></li>
+            ))}
+          </ol>
         </div>
       </div>
+      <div className="case-bar">
+        <button className="text-link" onClick={() => navigate(-1)}><ArrowLeft size={17} /> Previous</button>
+        <span>{index + 1} / {projects.length}</span>
+        <button className="text-link" onClick={() => navigate(1)}>Next <ArrowRight size={17} /></button>
+      </div>
+    </dialog>
+  );
+}
+
+export function Projects() {
+  const [selected, select] = useState(null);
+  return (
+    <section id="projects" className="section wrap" aria-labelledby="projects-title">
+      <div className="section-heading" data-reveal="">
+        <h2 id="projects-title">Selected projects<span>.</span></h2>
+        <a className="text-link" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">
+          All repositories <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div className="project-grid featured">
+        {projects.slice(0, 3).map((project, i) => <ProjectCard key={project.repo} index={i} onOpen={select} />)}
+      </div>
+      <details className="more-projects">
+        <summary>
+          <span className="closed-label">Show more projects</span>
+          <span className="open-label">Show fewer projects</span>
+          <ChevronDown size={18} />
+        </summary>
+        <div className="project-grid">
+          {projects.slice(3).map((project, i) => <ProjectCard key={project.repo} index={i + 3} onOpen={select} />)}
+        </div>
+      </details>
+      {selected !== null && <ProjectDetails initial={selected} onClose={() => select(null)} />}
     </section>
   );
-};
+}

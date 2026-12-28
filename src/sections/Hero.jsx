@@ -1,213 +1,107 @@
-import { Button } from "../Components/Button";
+import { ArrowDown, Linkedin, Mail, MapPin, Pause, Play } from "lucide-react";
 import {
-  ArrowRight,
-  ChevronDown,
-  Github,
-  Linkedin,
-  Twitter,
-  Download,
-} from "lucide-react";
-import { AnimatedBorderButton } from "../Components/AnimatedBorderButton";
-const skills = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "GraphQL",
-  "PostgreSQL",
-  "MongoDB",
-  "Redis",
-  "Docker",
-  "AWS",
-  "Vercel",
-  "Tailwind CSS",
-  "Prisma",
-  "Jest",
-  "Cypress",
-  "Figma",
-  "Git",
-  "GitHub Actions",
+  siCplusplus, siGithub, siLeetcode, siMongodb, siNodedotjs, siFastapi,
+  siPostgresql, siPython, siReact, siTypescript, siTailwindcss, siGit,
+} from "simple-icons";
+import { Portrait } from "@/Components/Portrait";
+import { Sky } from "@/Components/Sky";
+import { github, leetcode, linkedin } from "@/profile";
+import "./hero.css";
+
+const stack = [
+  [siReact, "#09afd6"],
+  [siNodedotjs, "#50a245"],
+  [siPython, "#3572a5"],
+  [siMongodb, "#08934d"],
+  [siPostgresql, "#3c6b95"],
+  [siCplusplus, "#1267af"],
+  [siTypescript, "#2674c0"],
+  [siTailwindcss, "#009cc4"],
+  [siFastapi, "#008a80"],
+  [siGit, "#dd472e"],
 ];
 
-export const Hero = () => {
+function Brand({ icon, color }) {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Bg */}
-      <div className="absolute inset-0">
-        <img
-          src="/hero-bg.jpg"
-          alt="Hero image"
-          className="w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
-      </div>
+    <svg fill={color ?? "currentColor"} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
+}
 
-      {/* Green Dots */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
-          <div
-            className="absolute w-1.5 h-1.5 rounded-full opacity-60"
-            style={{
-              backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                15 + Math.random() * 20
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Text Content */}
-          <div className="space-y-8">
-            <div className="animate-fade-in">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
-                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Full-Stack Developer • React
-              </span>
-            </div>
-
-            {/* Headline */}
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Hi, I'm{" "}
-                <span className="text-primary glow-text">SUMIT YADAV</span>
-                <br />
-                Crafting modern
-                <br />
-                <span className="font-serif italic font-normal text-white">
-                  applications
-                </span>
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                A passionate developer focused on MERN stack development and
-                modern web technologies.I love creating responsive,
-                user-friendly applications while continuously improving my
-                coding and problem-solving skills.
-              </p>
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              {/* Contact Button */}
-              <a href="#contact">
-                <Button size="lg">
-                  Contact Me <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-
-              {/* Download CV Button */}
-              <a href="/Sumit_Yadav_Resume.pdf" download>
-                <AnimatedBorderButton>
-                  <Download className="w-5 h-5 mr-2" />
-                  Download CV
-                </AnimatedBorderButton>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground">Follow me: </span>
-              {[
-                { icon: Github, href: "https://github.com/Sumit-Yadav2611" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/sumit-yadav-8a8929357/",
-                },
-                { icon: Twitter, href: "#" },
-              ].map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.href}
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
-                >
-                  {<social.icon className="w-5 h-5" />}
-                </a>
+function TechStrip({ motion, toggleMotion }) {
+  const label = motion ? "Pause animations" : "Play animations";
+  return (
+    <div className="stack wrap">
+      <a className="stack-label" href="#skills">Tech stack <ArrowDown size={14} /></a>
+      <div className="ticker" role="region" aria-label="Technologies" tabIndex={motion ? undefined : 0}>
+        <div className="belt">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1}>
+              {stack.map(([icon, color]) => (
+                <li key={icon.slug}><Brand icon={icon} color={color} />{icon.title}</li>
               ))}
-            </div>
-          </div>
-          {/* Right Column - Profile Image */}
-          <div className="relatice animate-fade-in animation-delay-300">
-            {/* Profile Image */}
-            <div className="relative max-w-md mx-auto">
-              <div
-                className="absolute inset-0 
-              rounded-3xl bg-gradient-to-br 
-              from-primary/30 via-transparent 
-              to-primary/10 blur-2xl animate-pulse"
-              />
-              <div className="relative glass rounded-3xl p-2 glow-border">
-                <img
-                  src="/profile-photo.jpg"
-                  alt="Pedro Machado"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl"
-                />
+            </ul>
+          ))}
+        </div>
+      </div>
+      <button className="icon-button motion" onClick={toggleMotion} title={label} aria-label={label}>
+        {motion ? <Pause /> : <Play />}
+      </button>
+    </div>
+  );
+}
 
-                {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">
-                      Available for work
-                    </span>
-                  </div>
-                </div>
-                {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                  <div className="text-2xl font-bold text-primary">As</div>
-                  <div className="text-xs text-muted-foreground">
-                    a Fresher.
-                  </div>
-                </div>
+export function Hero({ motion, toggleMotion }) {
+  return (
+    <section id="home" aria-label="Introduction">
+      <div className="horizon">
+        <Sky motion={motion} />
+        <div className="hero wrap">
+          <div className="intro">
+            <div className="availability">Open to internships</div>
+            <h1>Sumit <span>Yadav.</span></h1>
+            <div className="role">
+              <span className="sr-only">Full-Stack Developer</span>
+              <div aria-hidden="true" className="role-roll">
+                <span>Full-Stack Developer</span>
+                <span>AI App Developer</span>
+                <span>Problem Solver</span>
+                <span>Full-Stack Developer</span>
               </div>
             </div>
+            <p className="intro-copy">
+              I’m a Computer Science student at <strong>NIT Patna</strong>. I build
+              web apps, AI tools, and real-time systems with React, Node.js, and Python.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-blue" href="#projects">View projects <ArrowDown size={18} /></a>
+              <a className="btn btn-outline" href="#contact"><Mail size={18} /> Get in touch</a>
+            </div>
+            <div className="profiles">
+              <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <Brand icon={siGithub} />
+              </a>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <Linkedin />
+              </a>
+              <a href={leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode">
+                <Brand icon={siLeetcode} />
+              </a>
+              <span><MapPin size={17} /> Patna, India</span>
+            </div>
           </div>
-        </div>
-
-        {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
-            Technologies I work with
-          </p>
-          <div className="relative overflow-hidden">
-            <div
-              className="absolute left-0 top-0 bottom-0 w-32
-             bg-gradient-to-r from-background to-transparent z-10"
-            />
-            <div
-              className="absolute right-0 top-0 bottom-0 w-32
-             bg-gradient-to-l from-background to-transparent z-10"
-            />
-            <div className="flex animate-marquee">
-              {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
-                    {skill}
-                  </span>
-                </div>
-              ))}
+          <div className="scene">
+            <Portrait />
+            <div className="satellites" aria-hidden="true">
+              <div className="satellite react"><Brand icon={siReact} /></div>
+              <div className="satellite cpp"><Brand icon={siCplusplus} /></div>
+              <div className="satellite node"><Brand icon={siNodedotjs} /></div>
             </div>
           </div>
         </div>
       </div>
-
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
-      >
-        <a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-        >
-          <span className="text-xs uppercase tracking-wider">Scroll</span>
-          <ChevronDown className="w-6 h-6 animate-bounce" />
-        </a>
-      </div>
+      <TechStrip motion={motion} toggleMotion={toggleMotion} />
     </section>
   );
-};
+}

@@ -1,94 +1,107 @@
-import { Button } from "../Components/Button";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { resume } from "@/profile";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#testimonials", label: "Testimonials" },
-];
+const sections = ["Home", "Projects", "About", "Skills", "Certificates", "Contact"];
 
-export const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+function ThemeSwitch() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  function toggle() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The toggle still works for this visit when storage is disabled.
+    }
+  }
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
-        isScrolled ? "glass-strong py-3" : "bg-transparent py-5"
-      }  z-50`}
-    >
-      <nav className="container mx-auto px-6 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-xl font-bold tracking-tight hover:text-primary"
-        >
-          SY<span className="text-primary">.</span>
+    <button className="icon-button" onClick={toggle} aria-label={label} title={label}>
+      {dark ? <Sun /> : <Moon />}
+    </button>
+  );
+}
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("home");
+  const toggle = useRef(null);
+  const header = useRef(null);
+
+  useEffect(() => {
+    const elements = sections.map((label) => document.getElementById(label.toLowerCase()));
+    function update() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const atEnd = window.scrollY >= range - 2;
+      const progress = Math.max(0, Math.min(1, window.scrollY / (range || 1)));
+      header.current.style.setProperty("--progress", progress);
+      const marker = header.current.offsetHeight + 40;
+      const active = elements.findLast((element) => element.getBoundingClientRect().top <= marker);
+      setCurrent(atEnd ? "contact" : active?.id ?? "home");
+    }
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event) {
+      if (!header.current.contains(event.target)) setOpen(false);
+    }
+    function escape(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [open]);
+
+  return (
+    <header className="site-header" ref={header}>
+      <div className="wrap navbar">
+        <a className="logo" aria-label="SY. Sumit Yadav, home" href="#home" onClick={() => setOpen(false)}>
+          SY<span>.</span>
         </a>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
-          <div className="glass rounded-full px-2 py-1 flex items-center gap-1">
-            {navLinks.map((link, index) => (
-              <a
-                href={link.href}
-                key={index}
-                className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <a href="#contact">
-            <Button size="sm">Contact Me</Button>
+        <div className="nav-actions">
+          <ThemeSwitch />
+          <a className="btn btn-ink" href={resume} download onClick={() => setOpen(false)}>
+            Resume <ArrowDownToLine size={16} />
           </a>
+          <button ref={toggle} className="icon-button menu-toggle" aria-label={open ? "Close menu" : "Open menu"}
+            aria-controls="primary-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden p-2 text-foreground cursor-pointer"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden glass-strong animate-fade-in">
-          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-            {navLinks.map((link, index) => (
-              <a
-                href={link.href}
-                key={index}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg text-muted-foreground hover:text-foreground py-2"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <Button onClick={() => setIsMobileMenuOpen(false)}>
-              Contact Me
-            </Button>
-          </div>
-        </div>
-      )}
+        <nav id="primary-nav" aria-label="Main" className={open ? "links expanded" : "links"}>
+          {sections.map((label) => {
+            const id = label.toLowerCase();
+            return (
+              <a key={id} href={`#${id}`} aria-current={id === current ? "location" : undefined}
+                onClick={() => setOpen(false)}>{label}</a>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
-};
+}

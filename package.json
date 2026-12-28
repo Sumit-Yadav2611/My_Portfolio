@@ -11,10 +11,13 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@tailwindcss/vite": "^4.1.17",
     "lucide-react": "^0.556.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "simple-icons": "^16.42.0",
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
