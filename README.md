@@ -1,17 +1,35 @@
-# React + Vite
+# Sumit Yadav · Developer portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Portfolio](https://my-portfolio-49e7.vercel.app/) · [One-page resume](public/Sumit_Yadav_Resume.pdf)
 
-Currently, two official plugins are available:
+A single-page portfolio built with React, Vite and Tailwind CSS. It features JobBuddy AI, CineMatch AI and SumoChat AI. Tomato Live and Weather Hub appear under “Show more projects”. The illustrations show example workflows.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+Use Node.js 22.12 or newer and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Run `npm run lint` and `npm run build` before deploying. Use `npm run preview` to check the production build. Vercel serves the generated `dist` directory.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-## Protflio Link https://my-portfolio-49e7.vercel.app/
+## Contact form
+
+With no configuration, the form opens a draft in the visitor’s email app. Direct email and phone links remain available. To send through EmailJS, set these public client values in Vercel or an untracked `.env.local` file and rebuild.
+
+```dotenv
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+The EmailJS template receives `from_name`, `from_email`, `message` and `to_name`. Use `from_email` for the reply address. Keep private credentials out of Vite environment variables.
+
+## Update content
+
+- Edit profile links in `src/profile.js`, project descriptions in `src/sections/Projects.jsx` and education in `src/sections/About.jsx`.
+- Update certificates, public credential URLs and any Google sign-in hints in `src/sections/Certificates.jsx`.
+- Replace `public/Sumit_Yadav_Resume.pdf` to update the download. Keep contact details and the no-script email link in sync.
+- The portrait uses a clipping path fitted to `public/profile-photo.jpg`. Adjust the path in `src/Components/Portrait.jsx` if the photo changes.

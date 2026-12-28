@@ -1,27 +1,24 @@
 import { Navbar } from "@/layout/Navbar";
 import { Hero } from "@/sections/Hero";
-import { About } from "@/sections/About";
 import { Projects } from "@/sections/Projects";
-import { Experience } from "@/sections/Experience";
-import { Testimonials } from "@/sections/Testimonials";
+import { About } from "@/sections/About";
+import { Certificates } from "@/sections/Certificates";
 import { Contact } from "@/sections/Contact";
-import { Footer } from "./layout/Footer";
+import { Footer } from "@/layout/Footer";
 
-function App() {
+export default function App() {
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <>
+      <a className="skip" href="#main">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <About />
         <Projects />
-        <Experience />
-        <Testimonials />
+        <About />
+        <Certificates />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;

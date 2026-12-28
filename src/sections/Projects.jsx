@@ -1,145 +1,98 @@
-import { ArrowUpRight, Github } from "lucide-react";
-import { AnimatedBorderButton } from "../Components/AnimatedBorderButton";
+import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
+import { github } from "@/profile";
+import { ChatArt, DeliveryArt, JobsArt, MovieArt, WeatherArt } from "@/Components/ProjectArt";
+
 const projects = [
   {
-    title: "Mess Food Rating Dashboard",
-    description:
-      "Traditional mess feedback often remains unorganized or overlooked. Our goal was to build a data-driven and automated system capable of interpreting feedback.",
-    image: "/projects/project1.png",
-    tags: ["Java (Swing GUI)", "OOPs", "Java Collections Framework"],
-    link: "#",
-    github: "https://github.com/Sumit-Yadav2611/Mess-Food-Rating-Dashboard-",
+    name: "JobBuddy AI",
+    repo: "JobBuddy-AI",
+    Art: JobsArt,
+    description: "Compare a resume against job listings to see which skills match and which are missing. Save roles and track applications from submission to offer.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Clerk"],
+    url: "https://job-buddy-ai-blue.vercel.app/",
+    link: "Live demo",
   },
   {
-    title: "E-Commerce Platform",
-    description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "https://github.com/Sumit-Yadav2611/E-Commerce-Website-",
+    name: "CineMatch AI",
+    repo: "AI-Movie-Recommender-Streamlit",
+    Art: MovieArt,
+    description: "Find five movies similar to a favorite using cast, genre, and keyword data from TMDB. Ask Gemini for suggestions based on a mood or genre.",
+    stack: ["Python", "Streamlit", "scikit-learn", "Gemini"],
   },
   {
-    title: "A Mordern Portfolio Website",
-    description:
-      "Develop modern web applications with a strong focus on functionality, design, and user experience.",
-    image: "/projects/project3.png",
-    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-    link: "#",
-    github: "#",
+    name: "SumoChat AI",
+    repo: "SumoChat-AI",
+    Art: ChatArt,
+    description: "Ask questions about a PDF, analyze an image, or generate artwork in a single chat. Try it as a guest or sign in to save conversations.",
+    stack: ["React", "Node.js", "MongoDB", "Gemini"],
   },
   {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+    name: "Tomato Live",
+    repo: "Tomato-Live-Order-dispatch-and-live-Tracking-",
+    Art: DeliveryArt,
+    description: "A delivery backend that matches orders to nearby riders. Database transactions prevent double assignments, and customers get live location and ETA updates.",
+    stack: ["Python", "FastAPI", "SQLite", "WebSockets"],
+    url: "https://tomato-live-api-production-09c031f5.up.railway.app/docs",
+    link: "API docs",
+  },
+  {
+    name: "Weather Hub",
+    repo: "Weather-Hub",
+    Art: WeatherArt,
+    description: "Look up a city by voice or text to compare hourly forecasts, check air quality, and explore weather conditions on an interactive map.",
+    stack: ["React", "Tailwind CSS", "Leaflet", "OpenWeather"],
+    url: "https://weather-hub-phi.vercel.app/",
+    link: "Live demo",
   },
 ];
 
-export const Projects = () => {
+function ProjectCard({ project }) {
+  const { name, repo, Art, description, stack, url, link } = project;
+  const source = `${github}/${repo}`;
   return (
-    <section id="projects" className="py-32 relative overflow-hidden">
-      {/* Bg glows */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mx-auto max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Featured Work
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Projects that
-            <span className="font-serif italic font-normal text-white">
-              {" "}
-              make an impact.
-            </span>
-          </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            A selection of my recent work, from complex web applications to
-            innovative tools that solve real-world problems.
-          </p>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
-              style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-            >
-              {/* Image */}
-              <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                />
-                {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.link}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 
-                  text-muted-foreground group-hover:text-primary
-                   group-hover:translate-x-1 
-                   group-hover:-translate-y-1 transition-all"
-                  />
-                </div>
-                <p className="text-muted-foreground text-sm">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* View All CTA */}
-        <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
-            View All Projects
-            <ArrowUpRight className="w-5 h-5" />
-          </AnimatedBorderButton>
+    <article className="project">
+      <div className="art"><Art /></div>
+      <div className="project-heading">
+        <h3>{name}</h3>
+        <div>
+          <a aria-label={`Code for ${name} on GitHub`} href={source} target="_blank" rel="noopener noreferrer">
+            <Github size={17} /> Code
+          </a>
+          {url && (
+            <a aria-label={`${link} for ${name}`} href={url} target="_blank" rel="noopener noreferrer">
+              {link} <ArrowUpRight size={17} />
+            </a>
+          )}
         </div>
       </div>
+      <p>{description}</p>
+      <ul>{stack.map((item) => <li key={item}>{item}</li>)}</ul>
+    </article>
+  );
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="section wrap" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Selected projects<span>.</span></h2>
+        <a className="text-link" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">
+          All repositories <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div className="project-grid featured">
+        {projects.slice(0, 3).map((project) => <ProjectCard key={project.repo} project={project} />)}
+      </div>
+      <details className="more-projects">
+        <summary>
+          <span className="closed-label">Show more projects</span>
+          <span className="open-label">Show fewer projects</span>
+          <ChevronDown size={18} />
+        </summary>
+        <div className="project-grid">
+          {projects.slice(3).map((project) => <ProjectCard key={project.repo} project={project} />)}
+        </div>
+      </details>
     </section>
   );
-};
+}
