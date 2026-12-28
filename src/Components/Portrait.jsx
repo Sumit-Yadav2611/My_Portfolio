@@ -2,15 +2,22 @@
 // The hair extends above the disk, while the shoulders follow its lower edge.
 export function Portrait() {
   return (
-    <svg viewBox="0 0 500 475" className="portrait" role="img" aria-labelledby="portrait-name">
+    <svg viewBox="-32 -28 564 564" className="portrait" role="img" aria-labelledby="portrait-name">
       <title id="portrait-name">Sumit Yadav</title>
       <defs>
-        <linearGradient id="blue" x1=".2" x2=".8" y2="1">
-          <stop stopColor="#517fff" />
-          <stop offset="1" stopColor="#1649de" />
+        <linearGradient id="blue" x1=".04" x2=".88" y2="1">
+          <stop stopColor="#50c7ff" />
+          <stop offset=".44" stopColor="#3f69f4" />
+          <stop offset="1" stopColor="#8e4bf9" />
         </linearGradient>
+        <linearGradient id="orbit" x2="1" y2=".3">
+          <stop stopColor="#52ccff" />
+          <stop offset=".45" stopColor="#82a6ff" />
+          <stop offset="1" stopColor="#b187ff" />
+        </linearGradient>
+        <path id="spark" d="M0-13Q1-1 11 0 1 1 0 13-1 1-11 0-1-1 0-13" />
         <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse">
-          <path d="M0 29V0H29" fill="none" stroke="#fff" strokeOpacity=".23" />
+          <path d="M0 29V0H29" fill="none" stroke="#fff" strokeOpacity=".17" />
         </pattern>
         <clipPath id="frame">
           <path d="M58 0H442V256a192 192 0 0 1-384 0Z" />
@@ -20,23 +27,34 @@ export function Portrait() {
         </clipPath>
       </defs>
 
-      <circle cx="250" cy="256" r="207" fill="none" stroke="currentColor" opacity=".34" strokeDasharray="4 7" />
-      <circle cx="250" cy="256" r="192" fill="url(#blue)" />
+      <g fill="none" stroke="url(#orbit)">
+        <circle cx="250" cy="256" r="260" opacity=".27" />
+        <circle cx="250" cy="256" r="235" opacity=".58" strokeDasharray="2 7" className="rotation" />
+        <circle cx="250" cy="256" r="203" opacity=".68" />
+        <ellipse cx="250" cy="256" rx="298" ry="108" transform="rotate(-24 250 256)" opacity=".75" />
+        <circle cx="250" cy="256" r="192" strokeWidth="3" fill="url(#blue)" />
+      </g>
       <circle cx="250" cy="256" r="192" fill="url(#grid)" />
       <g clipPath="url(#frame)">
         <g transform="translate(28 -13) scale(.365)" clipPath="url(#silhouette)">
           <image href="/profile-photo.jpg" width="1280" height="1280" style={{filter:"grayscale(1) contrast(1.09)"}} />
         </g>
       </g>
-
-      <g fill="currentColor">
-        <path d="M89 41q3 31 30 33-27 3-30 34-4-31-31-34 27-2 31-33Z" />
-        <path d="M124 33q1 13 13 15-12 2-13 15-2-13-13-15 11-2 13-15Z" />
-        <path d="M448 331q2 23 22 25-20 2-22 24-3-22-23-24 20-2 23-25Z" />
-        <circle cx="52" cy="318" r="5" />
+      <g transform="rotate(-24 250 256)" className="swoop">
+        <path d="M-48 256a298 108 0 0 0 596 0" fill="none" stroke="url(#orbit)" strokeWidth="1.6" />
       </g>
-      <g fill="none" stroke="currentColor" strokeWidth="4.7" strokeLinecap="round" strokeLinejoin="round" transform="translate(409 85) rotate(12)">
-        <path d="m-16-14-16 14 16 14M16-14 32 0 16 14M7-24-7 24" />
+      <g className="rotation">
+        <circle cx="15" cy="256" r="4" fill="#5ee6ff" />
+        <circle cx="485" cy="256" r="5" fill="#c9a0ff" />
+      </g>
+      <g className="rotation reverse" fill="currentColor">
+        <circle cx="250" cy="-4" r="4.5" />
+        <circle cx="250" cy="516" r="4.5" />
+      </g>
+      <g className="glints" fill="currentColor">
+        <use href="#spark" x="391" y="44" />
+        <use href="#spark" x="38" y="371" />
+        <use href="#spark" x="473" y="339" />
       </g>
     </svg>
   );

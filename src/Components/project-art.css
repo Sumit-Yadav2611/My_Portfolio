@@ -199,3 +199,28 @@
 .cinema-stars { gap: .9cqw; }
 .cinema-stars svg { width: 3cqw; height: 3cqw; color: #ffcc74; fill: currentColor; }
 .movies .cinema-picks { right: 9%; bottom: 13%; background: white; transform: rotate(6deg); }
+
+:is(.project:hover, .project:focus-within, .case) .illustration {
+  .job-status, .cinema-picks, .eta { animation: pop .62s cubic-bezier(.23,.87,.39,1.35); }
+  .chat-response i { transform-origin: left; animation: type .48s ease-out backwards; }
+  .chat-response i:nth-child(2) { animation-delay: .24s; }
+  .chat-response i:last-child { animation-delay: .48s; }
+  .sun { animation: orbit 3s ease-out; }
+  .cloud { animation: pass 2s ease-in-out; }
+  .cinema-stars svg { animation: pop .36s ease-out backwards; }
+  .cinema-stars svg:nth-child(2) { animation-delay: 80ms; }
+  .cinema-stars svg:nth-child(3) { animation-delay: 160ms; }
+  .cinema-stars svg:nth-child(4) { animation-delay: 240ms; }
+  .cinema-stars svg:nth-child(5) { animation-delay: 320ms; }
+  .rider { animation: ride 1.6s ease-in-out; }
+}
+@keyframes pop {
+  from { opacity: 0; scale: .75; translate: 0 20%; }
+  to { opacity: 1; scale: 1; translate: 0; }
+}
+@keyframes type { from { transform: scaleX(0); } }
+@keyframes pass { 50% { translate: 6cqw 0; } }
+@keyframes ride {
+  0% { translate: -14cqw 4.8cqw; }
+  85% { translate: 9cqw -3cqw; }
+}

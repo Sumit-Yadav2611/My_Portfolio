@@ -2,7 +2,7 @@ import { ArrowDownToLine, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { resume } from "@/profile";
 
-const sections = ["Home", "Projects", "About", "Certificates", "Contact"];
+const sections = ["Home", "Projects", "About", "Skills", "Certificates", "Contact"];
 
 function ThemeSwitch() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
@@ -35,15 +35,21 @@ export function Navbar() {
   useEffect(() => {
     const elements = sections.map((label) => document.getElementById(label.toLowerCase()));
     function update() {
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const atEnd = window.scrollY >= range - 2;
+      const progress = Math.max(0, Math.min(1, window.scrollY / (range || 1)));
+      header.current.style.setProperty("--progress", progress);
       const marker = header.current.offsetHeight + 40;
       const active = elements.findLast((element) => element.getBoundingClientRect().top <= marker);
       setCurrent(atEnd ? "contact" : active?.id ?? "home");
     }
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      resize.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };

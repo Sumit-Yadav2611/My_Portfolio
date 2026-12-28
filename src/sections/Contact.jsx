@@ -49,7 +49,7 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} onInput={() => setStatus("idle")}>
+    <form data-reveal="100" onSubmit={submit} onInput={() => setStatus("idle")}>
       <fieldset disabled={sending}>
         <label>Name<input name="name" autoComplete="name" placeholder="Your name" maxLength={90} required /></label>
         <label>Email<input name="email" autoComplete="email" type="email" placeholder="you@example.com" required /></label>
@@ -86,7 +86,7 @@ export function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="section wrap split">
-        <div>
+        <div data-reveal="">
           <h2 id="contact-title">Get in touch<span>.</span></h2>
           <p className="body-copy">
             I’m looking for software engineering internships. If you’re hiring or

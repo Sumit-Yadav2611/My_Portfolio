@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { ArrowUp, Clapperboard, Play, Star, BookmarkCheck, BriefcaseBusiness, Check, Cloud, FileText,
   MapPin, Navigation, Sparkles, Sun, Wind } from "lucide-react";
 import "./project-art.css";
@@ -33,15 +34,16 @@ export function MovieArt() {
 }
 
 export function DeliveryArt() {
+  const streets = useId();
   return (
     <div className="illustration delivery" aria-hidden="true">
       <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" className="route">
         <defs>
-          <pattern id="streets" width="95" height="95" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+          <pattern id={streets} width="95" height="95" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
             <path d="M0 0H95V95H0Z M34 0V95M0 58H95" stroke="white" fill="none" strokeWidth="4" />
           </pattern>
         </defs>
-        <rect width="500" height="260" fill="url(#streets)" />
+        <rect width="500" height="260" fill={`url(#${streets})`} />
         <path d="M-40 0C30 108 92 75 150 134S170 260 301 300" fill="none" stroke="#ffb49b" strokeWidth="24" />
         <path d="M0 199 500 17M100 -40 213 290M366 -40 477 290" fill="none" stroke="#fff" strokeWidth="9" />
         <path d="M109 197 173 174 160 137 291 89 304 124 392 92"

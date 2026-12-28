@@ -44,10 +44,10 @@ const monthYear = new Intl.DateTimeFormat("en", { month: "short", year: "numeric
 export function Certificates() {
   return (
     <section className="wrap section certificates" id="certificates" aria-labelledby="certificates-title">
-      <h2 id="certificates-title">Certificates<span>.</span></h2>
+      <h2 id="certificates-title" data-reveal="">Certificates<span>.</span></h2>
       <ul className="certificate-grid">
-        {certificates.map((cert) => (
-          <li key={cert.url}>
+        {certificates.map((cert, i) => (
+          <li key={cert.url} data-reveal={i * 70}>
             <a className="certificate" href={cert.url} target="_blank" rel="noopener noreferrer">
               <span className={`credential-icon ${cert.color}`}><cert.icon aria-hidden="true" /></span>
               <div>

@@ -1,52 +1,63 @@
-import { GraduationCap, CodeXml, Database, PanelsTopLeft, ArrowUpRight } from "lucide-react";
-import { leetcode } from "@/profile";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { github, leetcode } from "@/profile";
+import "./about.css";
 
-const skills = [
-  [CodeXml, "Languages", "C++, JavaScript, Python, Java, SQL"],
-  [PanelsTopLeft, "Frontend", "React, Next.js, Tailwind CSS, Vite"],
-  [Database, "Backend & data", "Node.js, Express, FastAPI, PostgreSQL, MongoDB"],
+const education = [
+  ["2024 – 2028 · Expected", "National Institute of Technology Patna", "B.Tech in Computer Science and Engineering"],
+  ["March 2023", "Pt. Ram Awadh Inter College", "Class XII · 95%"],
+  ["March 2021", "Pt. Ram Awadh Inter College", "Class X · 87.6%"],
+];
+
+const milestones = [
+  ["480+", "LeetCode problems"],
+  ["1,478", "LeetCode contest rating"],
+  ["75 days", "LeetCode streak"],
+  ["21,626", "JEE Main 2024 rank"],
 ];
 
 export function About() {
   return (
-    <section id="about" className="section wrap split" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">About me<span>.</span></h2>
-        <p className="body-copy">
-          I like problems where a simple interface hides a tricky engineering decision.
-          What happens if five riders tap “Accept” on the same delivery at once?
-        </p>
-        <p className="body-copy">
-          For Tomato Live, I put the order and capacity checks in one database transaction.
-          Then I wrote a test that sends five requests at once and checks that only one succeeds.
-        </p>
-        <p className="body-copy">
-          I’ve solved more than 480 problems on LeetCode, including a 75-day streak.
-          I ranked 21,626 in JEE Main 2024.
-        </p>
-        <a className="text-link" href={leetcode} target="_blank" rel="noopener noreferrer">
-          LeetCode profile <ArrowUpRight size={17} />
-        </a>
-      </div>
-      <div className="background">
-        <div className="skill">
-          <GraduationCap />
-          <div>
-            <h3>National Institute of Technology Patna</h3>
-            <p>B.Tech in Computer Science and Engineering</p>
-            <p>2024 – 2028 (expected)</p>
+    <section id="about" className="section wrap" aria-labelledby="about-title">
+      <div className="split">
+        <div data-reveal="">
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p className="body-copy">
+            I’m Sumit, a Computer Science student at NIT Patna. I like working on the
+            parts of an app you only notice when something goes wrong.
+          </p>
+          <p className="body-copy">
+            What happens if five riders tap “Accept” on the same delivery at once?
+            For Tomato Live, I put the order and capacity checks in one database
+            transaction. Then I wrote a test that sends five requests at once and
+            checks that only one succeeds.
+          </p>
+          <div className="coding-links">
+            <a className="text-link" href={leetcode} target="_blank" rel="noopener noreferrer">
+              LeetCode profile <ArrowUpRight size={17} />
+            </a>
+            <a className="text-link" href={github} target="_blank" rel="noopener noreferrer">
+              GitHub profile <ArrowUpRight size={17} />
+            </a>
           </div>
         </div>
-        {skills.map((skill) => {
-          const [Icon, title, detail] = skill;
-          return (
-            <div key={title} className="skill">
-              <Icon />
-              <div><h3>{title}</h3><p>{detail}</p></div>
-            </div>
-          );
-        })}
+        <div className="education" data-reveal="100">
+          <h3><GraduationCap aria-hidden="true" /> Education</h3>
+          <ol>
+            {education.map(([year, school, detail]) => (
+              <li key={year}>
+                <span>{year}</span>
+                <h4>{school}</h4>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+      <dl className="milestones" aria-label="Achievements from my resume">
+        {milestones.map(([value, label], i) => (
+          <div key={label} data-reveal={i * 90}><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
     <link rel="preload" href="/profile-photo.jpg" as="image" />
     <script>
       try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
       } catch { /* Keep the default appearance when storage is blocked. */ }
     </script>
   </head>
